@@ -1,0 +1,517 @@
+/* =====================================
+   HASHMAP WRAPPER
+===================================== */
+
+.hm-wrapper {
+    width: 100%;
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 22px;
+}
+
+/* =====================================
+   STATISTICS
+===================================== */
+
+.hm-statistics {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.hm-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    padding: 15px 10px;
+
+    background-color: var(--card-color);
+    border: 1px solid var(--border-color);
+
+    border-radius: 12px;
+}
+
+.hm-stat span {
+    font-size: 12px;
+    color: var(--secondary-text);
+}
+
+.hm-stat strong {
+    font-size: 23px;
+    color: var(--primary-color);
+}
+
+/* =====================================
+   LOAD FACTOR
+===================================== */
+
+.hm-load-section {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.hm-load-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+
+    font-size: 13px;
+    color: var(--secondary-text);
+}
+
+.hm-progress {
+    height: 10px;
+    width: 100%;
+
+    background-color: var(--border-color);
+
+    border-radius: 20px;
+
+    overflow: hidden;
+}
+
+.hm-progress-fill {
+    width: 0;
+    height: 100%;
+
+    background-color: #10b981;
+
+    border-radius: 20px;
+
+    transition: width 0.4s ease;
+}
+
+/* =====================================
+   HASH CALCULATION
+===================================== */
+
+.hm-calculation {
+    padding: 18px;
+
+    background-color: var(--card-color);
+
+    border: 1px solid var(--border-color);
+
+    border-radius: 12px;
+}
+
+.hm-calculation h4 {
+    color: var(--primary-color);
+
+    margin-bottom: 12px;
+
+    font-size: 14px;
+}
+
+.hm-formula {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    font-family: Consolas, monospace;
+    font-size: 14px;
+    line-height: 1.6;
+
+    color: var(--text-color);
+
+    overflow-wrap: anywhere;
+}
+
+.hm-formula-result {
+    color: var(--success-color);
+    font-weight: 600;
+}
+
+/* =====================================
+   HASH TABLE
+===================================== */
+
+.hm-table {
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    overflow-x: auto;
+    overflow-y: auto;
+
+    max-height: 520px;
+
+    padding: 10px 5px;
+}
+
+.hm-row {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    min-width: max-content;
+
+    padding: 8px;
+
+    border: 1px solid transparent;
+    border-radius: 10px;
+
+    transition: background-color 0.3s;
+}
+
+/* Bucket Index */
+
+.hm-index {
+    width: 55px;
+    height: 55px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: var(--card-color);
+
+    border: 2px solid var(--border-color);
+
+    border-radius: 10px;
+
+    color: var(--secondary-text);
+
+    font-family: Consolas, monospace;
+
+    font-size: 15px;
+    font-weight: 600;
+}
+
+/* Bucket Chain */
+
+.hm-chain {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.hm-arrow {
+    color: var(--primary-color);
+    font-size: 25px;
+    font-weight: 600;
+}
+
+/* Empty Bucket */
+
+.hm-empty {
+    width: 155px;
+    height: 60px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: var(--secondary-text);
+
+    border: 2px dashed var(--border-color);
+
+    border-radius: 10px;
+
+    font-size: 13px;
+}
+
+/* Deleted Bucket */
+
+.hm-deleted {
+    width: 155px;
+    height: 60px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: rgba(239, 68, 68, 0.08);
+
+    border: 2px dashed #ef4444;
+
+    color: var(--danger-color);
+
+    border-radius: 10px;
+
+    font-size: 12px;
+}
+
+/* =====================================
+   KEY VALUE NODE
+===================================== */
+
+.hm-node {
+    min-width: 155px;
+
+    display: flex;
+    align-items: stretch;
+
+    background-color: #4f46e5;
+
+    border: 2px solid #818cf8;
+
+    border-radius: 10px;
+
+    color: white;
+
+    overflow: hidden;
+
+    transition:
+        background-color 0.25s,
+        border-color 0.25s;
+}
+
+.hm-node-field {
+    min-width: 75px;
+    max-width: 180px;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 7px;
+
+    padding: 10px 12px;
+}
+
+.hm-node-field+.hm-node-field {
+    border-left: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.hm-node-field span {
+    font-size: 10px;
+    color: #e0e7ff;
+}
+
+.hm-node-field strong {
+    max-width: 100%;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+/* =====================================
+   VISUALIZATION STATES
+===================================== */
+
+.hm-row.hm-active {
+    background-color: rgba(245, 158, 11, 0.09);
+    border-color: #f59e0b;
+}
+
+.hm-row.hm-active .hm-index {
+    background-color: #b45309;
+    border-color: #facc15;
+    color: white;
+}
+
+.hm-row.hm-collision {
+    background-color: rgba(239, 68, 68, 0.10);
+    border-color: #ef4444;
+}
+
+.hm-row.hm-collision .hm-index {
+    background-color: #dc2626;
+    border-color: #f87171;
+    color: white;
+}
+
+.hm-row.hm-success {
+    background-color: rgba(16, 185, 129, 0.10);
+    border-color: #10b981;
+}
+
+.hm-row.hm-success .hm-index {
+    background-color: #047857;
+    border-color: #34d399;
+    color: white;
+}
+
+.hm-node.hm-selected {
+    background-color: #b45309;
+    border-color: #facc15;
+}
+
+.hm-node.hm-found {
+    background-color: #047857;
+    border-color: #34d399;
+}
+
+.hm-node.hm-removing {
+    background-color: #dc2626;
+    border-color: #f87171;
+}
+
+/* =====================================
+   OUTPUT
+===================================== */
+
+.hm-output {
+    width: 100%;
+    padding: 16px;
+
+    background-color: var(--card-color);
+
+    border: 1px solid var(--border-color);
+
+    border-radius: 10px;
+
+    color: var(--success-color);
+
+    font-family: Consolas, monospace;
+
+    font-size: 14px;
+
+    line-height: 1.8;
+
+    overflow-wrap: anywhere;
+}
+
+/* =====================================
+   OPERATION CONTROLS
+===================================== */
+
+.hm-controls {
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 18px;
+}
+
+.hm-control-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    padding-bottom: 18px;
+
+    border-bottom: 1px solid var(--border-color);
+}
+
+.hm-control-group:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.hm-control-group h4 {
+    color: var(--secondary-text);
+    font-size: 14px;
+}
+
+.hm-control-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 10px;
+}
+
+.hm-control-row input {
+    width: 145px;
+}
+
+.hm-control-row select {
+    padding: 12px 15px;
+
+    background-color: var(--bg-color);
+
+    color: var(--text-color);
+
+    border: 1px solid var(--border-color);
+
+    border-radius: 8px;
+
+    font-family: inherit;
+
+    font-size: 14px;
+
+    cursor: pointer;
+}
+
+.hm-control-row select:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.hm-control-row .control-btn {
+    font-size: 13px;
+    padding: 12px 16px;
+}
+
+.hm-help {
+    font-size: 12px;
+    color: var(--secondary-text);
+    line-height: 1.7;
+}
+
+/* =====================================
+   SCROLLBAR
+===================================== */
+
+.hm-table::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+.hm-table::-webkit-scrollbar-thumb {
+    background-color: var(--border-color);
+    border-radius: 20px;
+}
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media (max-width: 600px) {
+
+    .hm-statistics {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hm-stat strong {
+        font-size: 19px;
+    }
+
+    .hm-index {
+        width: 42px;
+        height: 48px;
+        font-size: 13px;
+    }
+
+    .hm-row {
+        gap: 8px;
+        padding: 6px;
+    }
+
+    .hm-chain {
+        gap: 8px;
+    }
+
+    .hm-control-row input,
+    .hm-control-row select {
+        flex: 1;
+        min-width: 110px;
+    }
+
+    .hm-control-row .control-btn {
+        flex: 1;
+        min-width: 95px;
+    }
+
+    .hm-formula {
+        font-size: 12px;
+    }
+
+}

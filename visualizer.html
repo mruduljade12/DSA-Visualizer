@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Visualizer | DSA Visualizer</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="stylesheet" href="css/sidebar.css">
+
+    <link rel="stylesheet" href="css/visualizer.css">
+
+    <link rel="stylesheet" href="css/animations.css">
+
+    <link rel="stylesheet" href="css/structures/stack.css">
+
+    <link rel="stylesheet" href="css/structures/array.css">
+
+    <link rel="stylesheet" href="css/structures/queue.css">
+
+    <link rel="stylesheet" href="css/structures/linked-list.css">
+
+    <link rel="stylesheet" href="css/structures/hashmap.css">
+
+    <link rel="stylesheet" href="css/structures/tree.css">
+
+    <link rel="stylesheet" href="css/structures/avl-tree.css">
+
+    <link rel="stylesheet" href="css/structures/red-black-tree.css">
+
+    <link rel="stylesheet" href="css/structures/trie.css">
+
+    <link rel="stylesheet" href="css/structures/heap.css">
+
+    <link rel="stylesheet" href="css/structures/graph.css">
+
+    <link rel="stylesheet" href="css/algorithm-controller.css">
+
+    <link rel="stylesheet" href="css/structures/graph-traversal.css">
+
+    <link rel="stylesheet" href="css/structures/graph-analysis.css">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+
+    <header class="navbar">
+
+        <div class="navbar-left">
+
+            <button id="sidebarToggle" aria-label="Toggle sidebar" aria-controls="sidebar">
+                ☰
+            </button>
+
+            <a href="index.html" class="logo">
+                <span>DSA</span> Visualizer
+            </a>
+
+        </div>
+
+        <div class="nav-actions">
+
+            <a href="index.html" class="home-link">
+                Home
+            </a>
+
+            <button id="themeBtn" aria-label="Toggle theme">
+                ☀
+            </button>
+
+        </div>
+
+    </header>
+
+    <!-- Main Dashboard -->
+
+    <div class="dashboard">
+
+        <!-- Sidebar -->
+
+        <aside class="sidebar" id="sidebar">
+
+            <h3>Data Structures</h3>
+
+            <div id="sidebarMenu"></div>
+
+        </aside>
+
+        <!-- Main Content -->
+
+        <main class="dashboard-content">
+
+            <!-- Page Heading -->
+
+            <div class="dashboard-heading">
+
+                <div>
+
+                    <h1 id="structureTitle">
+                        Stack
+                    </h1>
+
+                    <p id="structureDescription">
+                    </p>
+
+                </div>
+
+                <div class="speed-controller">
+
+                    <label for="speedRange">
+                        Animation Speed
+                    </label>
+
+                    <input type="range" id="speedRange" min="0.5" max="3" step="0.5" value="1">
+
+                    <span id="speedValue">
+                        1x
+                    </span>
+
+                </div>
+
+            </div>
+
+            <!-- Visualization and Information -->
+
+            <div class="workspace">
+
+                <!-- Left Workspace -->
+
+                <div class="visualization-section">
+
+                    <section class="panel">
+
+                        <div class="panel-header">
+
+                            <h3>Visualization</h3>
+
+                            <span id="sizeDisplay">
+                                Size: 0
+                            </span>
+
+                        </div>
+
+                        <div class="visualization-area" id="visualizationArea">
+                        </div>
+
+                        <div class="operation-status" id="operationStatus" role="status">
+
+                            Ready to perform operations.
+
+                        </div>
+
+                    </section>
+
+                    <!-- Controls -->
+
+                    <section class="panel">
+
+                        <div class="panel-header">
+
+                            <h3>Operations</h3>
+
+                        </div>
+
+                        <div class="controls" id="controls">
+                        </div>
+
+                    </section>
+
+                    <!-- History -->
+
+                    <section class="panel">
+
+                        <div class="panel-header">
+
+                            <h3>Operation History</h3>
+
+                            <button id="clearHistory" class="text-btn">
+                                Clear History
+                            </button>
+
+                        </div>
+
+                        <div class="history-container" id="historyContainer">
+
+                            <p class="empty-message">
+                                No operations performed.
+                            </p>
+
+                        </div>
+
+                    </section>
+
+                </div>
+
+                <!-- Right Workspace -->
+
+                <div class="information-section">
+
+                    <!-- Pseudocode -->
+
+                    <section class="panel">
+
+                        <div class="panel-header">
+
+                            <h3>Pseudocode</h3>
+
+                        </div>
+
+                        <div class="pseudocode" id="pseudocode">
+
+                            Select an operation.
+
+                        </div>
+
+                    </section>
+
+                    <!-- Complexity -->
+
+                    <section class="panel">
+
+                        <div class="panel-header">
+
+                            <h3>Complexity Analysis</h3>
+
+                        </div>
+
+                        <div class="complexity-container">
+
+                            <table class="complexity-table">
+
+                                <thead>
+
+                                    <tr>
+
+                                        <th>Operation</th>
+                                        <th>Time</th>
+                                        <th>Space</th>
+
+                                    </tr>
+
+                                </thead>
+
+                                <tbody id="complexityBody">
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                    </section>
+
+                    <!-- Explanation -->
+
+                    <section class="panel">
+
+                        <div class="panel-header">
+
+                            <h3>How It Works</h3>
+
+                        </div>
+
+                        <div class="explanation" id="explanation">
+                        </div>
+
+                    </section>
+
+                    <!-- Color Legend -->
+
+                    <section class="panel">
+
+                        <div class="panel-header">
+
+                            <h3>Color Guide</h3>
+
+                        </div>
+
+                        <div class="legend">
+
+                            <div>
+                                <span class="dot normal"></span>
+                                Normal Element
+                            </div>
+
+                            <div>
+                                <span class="dot inserted"></span>
+                                Inserted Element
+                            </div>
+
+                            <div>
+                                <span class="dot deleted"></span>
+                                Deleted Element
+                            </div>
+
+                            <div>
+                                <span class="dot selected"></span>
+                                Selected Element
+                            </div>
+
+                        </div>
+
+                    </section>
+
+                </div>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <!-- Notification -->
+
+    <div id="notification" class="notification" role="alert">
+    </div>
+
+    <!-- JavaScript Files -->
+
+    <!-- Utilities -->
+
+    <script src="js/utils/animation.js"></script>
+
+    <script src="js/utils/notification.js"></script>
+
+    <!-- Components -->
+
+    <script src="js/components/sidebar.js"></script>
+
+    <!-- Stack -->
+
+    <script src="js/structures/stack/stack.js"></script>
+
+    <!-- Array -->
+
+    <script src="js/structures/array/array.js"></script>
+
+    <!-- Queue -->
+
+    <script src="js/structures/queue/queue-common.js"></script>
+
+    <script src="js/structures/queue/linear-queue.js"></script>
+
+    <script src="js/structures/queue/circular-queue.js"></script>
+
+    <script src="js/structures/queue/priority-queue.js"></script>
+
+    <script src="js/structures/queue/deque.js"></script>
+
+    <!-- Linked List -->
+
+    <script src="js/structures/linked-list/node.js"></script>
+
+    <script src="js/structures/linked-list/linked-list-model.js"></script>
+
+    <script src="js/structures/linked-list/linked-list-common.js"></script>
+
+    <script src="js/structures/linked-list/singly-linked-list.js"></script>
+
+    <script src="js/structures/linked-list/doubly-linked-list.js"></script>
+
+    <script src="js/structures/linked-list/circular-linked-list.js"></script>
+
+    <script src="js/structures/linked-list/doubly-circular-linked-list.js"></script>
+
+    <!-- HashMap -->
+
+    <script src="js/structures/hashmap/hash-function.js"></script>
+
+    <script src="js/structures/hashmap/hashmap-model.js"></script>
+
+    <script src="js/structures/hashmap/hashmap.js"></script>
+
+    <!-- Trees -->
+
+    <script src="js/structures/tree/tree-node.js"></script>
+
+    <script src="js/structures/tree/tree-model.js"></script>
+
+    <script src="js/structures/tree/tree-renderer.js"></script>
+
+    <script src="js/structures/tree/tree-common.js"></script>
+
+    <script src="js/structures/tree/binary-tree.js"></script>
+
+    <script src="js/structures/tree/bst.js"></script>
+
+    <!-- AVL Tree -->
+
+    <script src="js/structures/tree/avl-model.js"></script>
+
+    <script src="js/structures/tree/avl-tree.js"></script>
+
+    <!-- Red-Black Tree -->
+
+    <script src="js/structures/tree/red-black-model.js"></script>
+
+    <script src="js/structures/tree/red-black-tree.js"></script>
+
+    <!-- Trie -->
+
+    <script src="js/structures/tree/trie-model.js"></script>
+
+    <script src="js/structures/tree/trie-renderer.js"></script>
+
+    <script src="js/structures/tree/trie.js"></script>
+
+    <!-- Heap -->
+
+    <script src="js/structures/heap/heap-model.js"></script>
+
+    <script src="js/structures/heap/heap-renderer.js"></script>
+
+    <script src="js/structures/heap/heap-common.js"></script>
+
+    <script src="js/structures/heap/min-heap.js"></script>
+
+    <script src="js/structures/heap/max-heap.js"></script>
+
+    <!-- Graph -->
+
+    <script src="js/structures/graph/graph-model.js"></script>
+
+    <script src="js/structures/graph/graph-renderer.js"></script>
+
+
+    <!-- Graph Traversal Algorithms -->
+
+    <script src="js/structures/graph/bfs.js"></script>
+
+    <script src="js/structures/graph/dfs.js"></script>
+
+    <!-- Graph Analysis Algorithms -->
+
+    <script src="js/structures/graph/connected-components.js"></script>
+
+    <script src="js/structures/graph/cycle-detection.js"></script>
+
+    <script src="js/structures/graph/topological-sort.js"></script>
+
+    <script src="js/structures/graph/graph-analysis.js"></script>
+
+    <!-- Traversal Controller -->
+
+    <script src="js/structures/graph/graph-traversal.js"></script>
+
+    <!-- Graph Editor -->
+
+    <script src="js/structures/graph/graph.js"></script>
+
+    <!-- Main Controller -->
+
+    <script src="js/visualizer.js"></script>
+
+</body>
+
+</html>

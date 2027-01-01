@@ -1,0 +1,394 @@
+/* =====================================
+   TRAVERSAL DASHBOARD
+===================================== */
+
+.traversal-dashboard {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+/* =====================================
+   STATISTICS
+===================================== */
+
+.traversal-statistics {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.traversal-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+    padding: 14px 10px;
+
+    background-color: var(--card-color);
+
+    border: 1px solid var(--border-color);
+
+    border-radius: 10px;
+}
+
+.traversal-stat span {
+    color: var(--secondary-text);
+
+    font-size: 12px;
+
+    text-align: center;
+}
+
+.traversal-stat strong {
+    color: var(--primary-color);
+
+    font-size: 20px;
+}
+
+/* =====================================
+   QUEUE AND STACK
+===================================== */
+
+.traversal-panel {
+    padding: 16px;
+
+    background-color: var(--card-color);
+
+    border: 1px solid var(--border-color);
+
+    border-radius: 12px;
+}
+
+.traversal-panel h4 {
+    font-size: 14px;
+
+    color: var(--primary-color);
+
+    margin-bottom: 15px;
+}
+
+.traversal-storage {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+
+    min-height: 95px;
+
+    padding: 15px;
+
+    overflow: auto;
+}
+
+.traversal-storage.queue-view {
+    flex-direction: row;
+    flex-wrap: wrap;
+}
+
+.traversal-storage.stack-view {
+    width: 160px;
+
+    flex-direction: column-reverse;
+
+    margin: 0 auto;
+
+    border-left: 3px solid #64748b;
+
+    border-right: 3px solid #64748b;
+
+    border-bottom: 3px solid #64748b;
+
+    border-radius: 0 0 10px 10px;
+
+    min-height: 130px;
+}
+
+.traversal-item {
+    min-width: 48px;
+    height: 48px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0 10px;
+
+    background-color: #4f46e5;
+
+    border: 2px solid #818cf8;
+
+    border-radius: 8px;
+
+    color: white;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    position: relative;
+
+    flex-shrink: 0;
+}
+
+.stack-view .traversal-item {
+    width: 100%;
+}
+
+.traversal-item.current {
+    background-color: #b45309;
+    border-color: #facc15;
+}
+
+.traversal-item.new-item {
+    background-color: #047857;
+    border-color: #34d399;
+
+    animation:
+        traversalAppear var(--animation-duration) ease;
+}
+
+@keyframes traversalAppear {
+
+    from {
+        opacity: 0;
+        transform: translateY(-15px) scale(0.85);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+
+}
+
+.traversal-pointer {
+    font-size: 12px;
+    font-weight: 600;
+
+    color: var(--success-color);
+}
+
+.traversal-empty {
+    font-size: 13px;
+
+    color: var(--secondary-text);
+
+    text-align: center;
+}
+
+/* =====================================
+   VISITED VERTICES
+===================================== */
+
+.traversal-visited {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+    min-height: 45px;
+}
+
+.traversal-visited-item {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    min-width: 42px;
+    height: 42px;
+
+    padding: 0 10px;
+
+    background-color: #047857;
+
+    border: 1px solid #34d399;
+
+    border-radius: 8px;
+
+    color: white;
+
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.traversal-arrow {
+    color: var(--primary-color);
+    font-size: 20px;
+}
+
+/* =====================================
+   TRAVERSAL TABLE
+===================================== */
+
+.traversal-table-container {
+    overflow: auto;
+    max-height: 330px;
+}
+
+.traversal-table {
+    border-collapse: collapse;
+    width: 100%;
+}
+
+.traversal-table th,
+.traversal-table td {
+    padding: 12px;
+
+    text-align: center;
+
+    border-bottom: 1px solid var(--border-color);
+
+    font-size: 13px;
+
+    white-space: nowrap;
+}
+
+.traversal-table th {
+    color: var(--primary-color);
+    background-color: var(--surface-color);
+}
+
+.traversal-table td {
+    color: var(--secondary-text);
+}
+
+.traversal-table tr.current-row {
+    background-color: rgba(245, 158, 11, 0.12);
+}
+
+.traversal-table tr.visited-row td {
+    color: var(--success-color);
+}
+
+/* =====================================
+   COLOR LEGEND
+===================================== */
+
+.traversal-legend {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+
+    gap: 15px;
+
+    color: var(--secondary-text);
+
+    font-size: 12px;
+}
+
+.traversal-legend div {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.traversal-dot {
+    width: 12px;
+    height: 12px;
+
+    border-radius: 50%;
+}
+
+.traversal-unvisited-color {
+    background-color: #6366f1;
+}
+
+.traversal-current-color {
+    background-color: #f59e0b;
+}
+
+.traversal-queued-color {
+    background-color: #8b5cf6;
+}
+
+.traversal-visited-color {
+    background-color: #10b981;
+}
+
+/* =====================================
+   EXECUTION HISTORY
+===================================== */
+
+.traversal-history {
+    display: flex;
+    flex-direction: column;
+
+    gap: 8px;
+
+    max-height: 230px;
+
+    overflow-y: auto;
+}
+
+.traversal-history-item {
+    padding: 12px;
+
+    background-color: var(--surface-color);
+
+    border: 1px solid var(--border-color);
+
+    border-radius: 8px;
+
+    font-size: 13px;
+
+    color: var(--secondary-text);
+
+    line-height: 1.6;
+}
+
+.traversal-history-item.active {
+    border-left: 4px solid var(--primary-color);
+    color: var(--text-color);
+}
+
+.traversal-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    color: var(--secondary-text);
+
+    font-size: 13px;
+}
+
+.traversal-checkbox input {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--primary-color);
+}
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media (max-width: 600px) {
+
+    .traversal-statistics {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .traversal-stat strong {
+        font-size: 18px;
+    }
+
+    .traversal-item {
+        min-width: 40px;
+        height: 40px;
+        font-size: 13px;
+    }
+
+    .traversal-panel {
+        padding: 12px;
+    }
+
+    .traversal-table th,
+    .traversal-table td {
+        padding: 10px;
+        font-size: 12px;
+    }
+
+}

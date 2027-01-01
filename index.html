@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DSA Visualizer</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/home.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <script src="js/main.js" defer></script>
+
+</head>
+
+<body>
+
+    <!-- Navbar -->
+
+    <header class="navbar">
+
+        <a href="index.html" class="logo">
+            <span>DSA</span> Visualizer
+        </a>
+
+        <nav class="nav-links" id="navLinks">
+
+            <a href="index.html">Home</a>
+
+            <a href="#structures">Data Structures</a>
+
+            <a href="#features">Features</a>
+
+        </nav>
+
+        <div class="nav-actions">
+
+            <button id="themeBtn" aria-label="Toggle theme">
+                ☀
+            </button>
+
+            <button id="menuBtn" aria-label="Toggle navigation" aria-expanded="false">
+                ☰
+            </button>
+
+        </div>
+
+    </header>
+
+    <!-- Hero Section -->
+
+    <main>
+
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <div class="badge">
+                    INTERACTIVE LEARNING
+                </div>
+
+                <h1>
+                    Understand
+                    <span>Data Structures</span>
+                    Visually.
+                </h1>
+
+                <p>
+                    Learn how data structures work through
+                    interactive animations, step-by-step
+                    execution and real-time operations.
+                </p>
+
+                <a href="#structures" class="primary-btn">
+                    Start Visualizing →
+                </a>
+
+            </div>
+
+            <!-- Animated Stack Preview -->
+
+            <div class="hero-visual">
+
+                <div class="preview-card">
+
+                    <div class="preview-header">
+
+                        <span>Stack Visualization</span>
+
+                        <span class="live">
+                            ● Live
+                        </span>
+
+                    </div>
+
+                    <div class="stack-container" id="stackPreview">
+                    </div>
+
+                    <div class="preview-status" id="previewStatus">
+                        Stack is empty
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Data Structures -->
+
+        <section class="structures" id="structures">
+
+            <div class="section-heading">
+
+                <h2>Explore Data Structures</h2>
+
+                <p>
+                    Select a data structure to explore its
+                    operations and behaviour.
+                </p>
+
+            </div>
+
+            <div class="search-container">
+
+                <input type="search" id="searchInput" placeholder="Search data structures..."
+                    aria-label="Search data structures">
+
+            </div>
+
+            <div class="card-container" id="cardContainer">
+            </div>
+
+        </section>
+
+        <!-- Features -->
+
+        <section class="features" id="features">
+
+            <div class="section-heading">
+
+                <h2>Learn by Doing</h2>
+
+                <p>
+                    Explore the tools planned for every visualizer.
+                </p>
+
+            </div>
+
+            <div class="feature-container">
+
+                <div class="feature-card">
+
+                    <h3>▶ Live Animation</h3>
+
+                    <p>
+                        Watch every operation happen visually.
+                    </p>
+
+                </div>
+
+                <div class="feature-card">
+
+                    <h3>⏭ Step Execution</h3>
+
+                    <p>
+                        Understand operations one step at a time.
+                    </p>
+
+                </div>
+
+                <div class="feature-card">
+
+                    <h3>&lt;/&gt; Pseudocode</h3>
+
+                    <p>
+                        Follow the logic behind every operation.
+                    </p>
+
+                </div>
+
+                <div class="feature-card">
+
+                    <h3>O(n) Complexity</h3>
+
+                    <p>
+                        Understand time and space complexity.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+
+    <footer>
+
+        <p>
+            DSA Visualizer | Developed by Mrudul Jade
+        </p>
+
+    </footer>
+
+</body>
+
+</html>

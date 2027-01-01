@@ -1,0 +1,322 @@
+/* =====================================
+   AVL TREE STATISTICS
+===================================== */
+
+.avl-statistics {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.avl-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    padding: 15px 10px;
+
+    background-color: var(--card-color);
+    border: 1px solid var(--border-color);
+
+    border-radius: 12px;
+}
+
+.avl-stat span {
+    color: var(--secondary-text);
+    font-size: 12px;
+}
+
+.avl-stat strong {
+    color: var(--primary-color);
+    font-size: 22px;
+}
+
+.avl-stat strong.balanced {
+    color: var(--success-color);
+}
+
+.avl-stat strong.unbalanced {
+    color: var(--danger-color);
+}
+
+/* =====================================
+   BALANCE FACTOR LABEL
+===================================== */
+
+.avl-balance-label {
+    fill: var(--success-color);
+
+    font-size: 12px;
+    font-weight: 700;
+
+    font-family: Consolas, monospace;
+
+    pointer-events: none;
+}
+
+.avl-balance-label.invalid {
+    fill: var(--danger-color);
+}
+
+/* Height Label */
+
+.avl-height-label {
+    fill: var(--secondary-text);
+
+    font-size: 11px;
+
+    font-family: Consolas, monospace;
+
+    pointer-events: none;
+}
+
+/* =====================================
+   UNBALANCED NODE
+===================================== */
+
+.tree-node.avl-unbalanced .tree-node-circle {
+    fill: #dc2626;
+    stroke: #f87171;
+    stroke-width: 4;
+}
+
+.tree-node.avl-pivot .tree-node-circle {
+    fill: #b45309;
+    stroke: #facc15;
+    stroke-width: 4;
+}
+
+.tree-node.avl-balanced .tree-node-circle {
+    fill: #047857;
+    stroke: #34d399;
+    stroke-width: 4;
+}
+
+/* =====================================
+   BALANCE INFORMATION
+===================================== */
+
+.avl-balance-panel {
+    padding: 16px;
+
+    background-color: var(--card-color);
+
+    border: 1px solid var(--border-color);
+
+    border-radius: 12px;
+}
+
+.avl-balance-panel h4 {
+    color: var(--primary-color);
+
+    font-size: 14px;
+
+    margin-bottom: 12px;
+}
+
+.avl-calculation {
+    color: var(--secondary-text);
+
+    font-family: Consolas, monospace;
+
+    font-size: 14px;
+
+    line-height: 1.8;
+
+    overflow-wrap: anywhere;
+}
+
+.avl-calculation strong {
+    color: var(--success-color);
+}
+
+.avl-calculation .danger {
+    color: var(--danger-color);
+}
+
+/* =====================================
+   ROTATION INDICATOR
+===================================== */
+
+.avl-rotation-panel {
+    padding: 16px;
+
+    background-color: var(--card-color);
+
+    border: 1px solid var(--border-color);
+
+    border-radius: 12px;
+}
+
+.avl-rotation-panel h4 {
+    font-size: 14px;
+
+    margin-bottom: 12px;
+
+    color: var(--primary-color);
+}
+
+.avl-rotation-message {
+    color: var(--secondary-text);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.avl-rotation-message.rotating {
+    color: var(--warning-color);
+    font-weight: 600;
+}
+
+.avl-rotation-message.completed {
+    color: var(--success-color);
+}
+
+/* =====================================
+   ROTATION HISTORY
+===================================== */
+
+.avl-history {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    max-height: 180px;
+
+    overflow-y: auto;
+
+    margin-top: 15px;
+}
+
+.avl-history-item {
+    padding: 12px;
+
+    background-color: var(--surface-color);
+
+    border: 1px solid var(--border-color);
+
+    border-radius: 8px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 10px;
+
+    font-size: 13px;
+}
+
+.avl-history-item span {
+    color: var(--secondary-text);
+}
+
+.avl-history-item strong {
+    color: var(--primary-color);
+}
+
+/* =====================================
+   ROTATION EXAMPLES
+===================================== */
+
+.avl-example-btn {
+    padding: 12px 16px;
+
+    background-color: rgba(99, 102, 241, 0.12);
+
+    border: 1px solid rgba(99, 102, 241, 0.5);
+
+    border-radius: 8px;
+
+    color: var(--primary-color);
+
+    font-size: 13px;
+
+    transition: 0.25s;
+}
+
+.avl-example-btn:hover:not(:disabled) {
+    background-color: #4f46e5;
+    color: white;
+}
+
+.avl-example-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* =====================================
+   AVL LEGEND
+===================================== */
+
+.avl-legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+
+    gap: 15px;
+
+    font-size: 12px;
+
+    color: var(--secondary-text);
+}
+
+.avl-legend div {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.avl-dot {
+    width: 11px;
+    height: 11px;
+
+    border-radius: 50%;
+}
+
+.avl-normal {
+    background-color: #6366f1;
+}
+
+.avl-invalid {
+    background-color: #ef4444;
+}
+
+.avl-pivot-color {
+    background-color: #f59e0b;
+}
+
+.avl-valid {
+    background-color: #10b981;
+}
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media (max-width: 600px) {
+
+    .avl-statistics {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .avl-stat strong {
+        font-size: 19px;
+    }
+
+    .avl-example-btn {
+        flex: 1;
+        min-width: 100px;
+    }
+
+    .avl-calculation {
+        font-size: 12px;
+    }
+
+    .avl-history-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+}

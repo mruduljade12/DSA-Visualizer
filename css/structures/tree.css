@@ -1,0 +1,467 @@
+/* =====================================
+   TREE WRAPPER
+===================================== */
+
+.tree-wrapper {
+    width: 100%;
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+/* =====================================
+   TREE STATISTICS
+===================================== */
+
+.tree-statistics {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.tree-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 8px;
+
+    padding: 14px 10px;
+
+    background-color: var(--card-color);
+
+    border: 1px solid var(--border-color);
+
+    border-radius: 12px;
+}
+
+.tree-stat span {
+    font-size: 12px;
+    color: var(--secondary-text);
+}
+
+.tree-stat strong {
+    font-size: 22px;
+    color: var(--primary-color);
+}
+
+/* =====================================
+   CANVAS TOOLBAR
+===================================== */
+
+.tree-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: 12px;
+}
+
+.tree-toolbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.tree-tool-btn {
+    padding: 9px 14px;
+
+    background-color: var(--card-color);
+
+    color: var(--text-color);
+
+    border: 1px solid var(--border-color);
+
+    border-radius: 8px;
+
+    font-size: 14px;
+
+    transition: 0.2s;
+}
+
+.tree-tool-btn:hover {
+    background-color: var(--button-color);
+    color: white;
+}
+
+.tree-zoom-value {
+    min-width: 50px;
+    text-align: center;
+    color: var(--secondary-text);
+    font-size: 13px;
+}
+
+.tree-hint {
+    color: var(--secondary-text);
+    font-size: 12px;
+}
+
+/* =====================================
+   TREE CANVAS
+===================================== */
+
+.tree-canvas {
+    width: 100%;
+    height: 450px;
+
+    position: relative;
+
+    overflow: hidden;
+
+    border: 1px solid var(--border-color);
+
+    border-radius: 12px;
+
+    background-color: var(--bg-color);
+
+    background-image:
+        radial-gradient(var(--border-color) 1px,
+            transparent 1px);
+
+    background-size: 22px 22px;
+}
+
+.tree-svg {
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    cursor: grab;
+
+    user-select: none;
+
+    touch-action: none;
+}
+
+.tree-svg.dragging {
+    cursor: grabbing;
+}
+
+/* Empty Tree */
+
+.tree-empty-message {
+    fill: var(--secondary-text);
+    font-size: 16px;
+    font-family: "Segoe UI", sans-serif;
+}
+
+/* =====================================
+   TREE EDGES
+===================================== */
+
+.tree-edge {
+    stroke: #64748b;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    fill: none;
+
+    transition: stroke 0.25s;
+}
+
+.tree-edge.new-edge {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+
+    animation:
+        treeEdgeDraw var(--animation-duration) ease forwards;
+}
+
+.tree-edge.active-edge {
+    stroke: #f59e0b;
+    stroke-width: 4;
+}
+
+.tree-edge.visited-edge {
+    stroke: #10b981;
+    stroke-width: 3;
+}
+
+@keyframes treeEdgeDraw {
+
+    to {
+        stroke-dashoffset: 0;
+    }
+
+}
+
+/* =====================================
+   TREE NODES
+===================================== */
+
+.tree-node {
+    cursor: pointer;
+}
+
+.tree-node-circle {
+    fill: #4f46e5;
+    stroke: #818cf8;
+    stroke-width: 2.5;
+
+    transition:
+        fill 0.25s,
+        stroke 0.25s;
+}
+
+.tree-node:hover .tree-node-circle {
+    stroke: #c7d2fe;
+    stroke-width: 4;
+}
+
+.tree-node-text {
+    fill: #ffffff;
+    font-size: 15px;
+    font-weight: 600;
+    font-family: "Segoe UI", sans-serif;
+    pointer-events: none;
+}
+
+.tree-root-label {
+    fill: var(--success-color);
+    font-size: 12px;
+    font-weight: 700;
+    pointer-events: none;
+}
+
+.tree-side-label {
+    fill: var(--secondary-text);
+    font-size: 11px;
+    pointer-events: none;
+}
+
+/* =====================================
+   NODE STATES
+===================================== */
+
+.tree-node.active .tree-node-circle {
+    fill: #b45309;
+    stroke: #facc15;
+    stroke-width: 4;
+}
+
+.tree-node.visited .tree-node-circle {
+    fill: #0e7490;
+    stroke: #22d3ee;
+}
+
+.tree-node.found .tree-node-circle {
+    fill: #047857;
+    stroke: #34d399;
+    stroke-width: 4;
+}
+
+.tree-node.removing .tree-node-circle {
+    fill: #dc2626;
+    stroke: #f87171;
+    stroke-width: 4;
+}
+
+.tree-node.leaf .tree-node-circle {
+    fill: #047857;
+    stroke: #6ee7b7;
+    stroke-width: 3;
+}
+
+.tree-node.parent .tree-node-circle {
+    fill: #7c3aed;
+    stroke: #c4b5fd;
+}
+
+.tree-node.child .tree-node-circle {
+    fill: #0369a1;
+    stroke: #7dd3fc;
+}
+
+.tree-node:focus-visible .tree-node-circle {
+    stroke: #facc15;
+    stroke-width: 4;
+}
+
+/* =====================================
+   NODE ANIMATION
+===================================== */
+
+.tree-node.new-node .tree-node-circle {
+    transform-box: fill-box;
+    transform-origin: center;
+
+    animation:
+        treeNodeAppear var(--animation-duration) ease;
+}
+
+@keyframes treeNodeAppear {
+
+    0% {
+        opacity: 0;
+        transform: scale(0);
+    }
+
+    70% {
+        transform: scale(1.2);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+}
+
+.tree-node.removing {
+    animation:
+        treeNodeRemove var(--animation-duration) ease forwards;
+}
+
+@keyframes treeNodeRemove {
+
+    from {
+        opacity: 1;
+    }
+
+    to {
+        opacity: 0;
+    }
+
+}
+
+/* =====================================
+   NODE INFORMATION
+===================================== */
+
+.tree-node-information {
+    padding: 15px;
+
+    background-color: var(--card-color);
+
+    border: 1px solid var(--border-color);
+
+    border-radius: 10px;
+
+    color: var(--secondary-text);
+
+    font-size: 13px;
+
+    line-height: 1.8;
+}
+
+.tree-node-information strong {
+    color: var(--primary-color);
+}
+
+/* =====================================
+   TRAVERSAL OUTPUT
+===================================== */
+
+.tree-output {
+    padding: 16px;
+
+    background-color: var(--card-color);
+
+    border: 1px solid var(--border-color);
+
+    border-radius: 10px;
+
+    color: var(--success-color);
+
+    font-family: Consolas, monospace;
+
+    font-size: 14px;
+
+    line-height: 1.8;
+
+    overflow-wrap: anywhere;
+}
+
+/* =====================================
+   OPERATION CONTROLS
+===================================== */
+
+.tree-controls {
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 18px;
+}
+
+.tree-control-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    padding-bottom: 18px;
+
+    border-bottom: 1px solid var(--border-color);
+}
+
+.tree-control-group:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.tree-control-group h4 {
+    color: var(--secondary-text);
+    font-size: 14px;
+}
+
+.tree-control-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+
+    gap: 10px;
+}
+
+.tree-control-row input {
+    width: 145px;
+}
+
+.tree-control-row .control-btn {
+    padding: 11px 15px;
+    font-size: 13px;
+}
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media (max-width: 600px) {
+
+    .tree-statistics {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .tree-stat strong {
+        font-size: 19px;
+    }
+
+    .tree-canvas {
+        height: 360px;
+    }
+
+    .tree-control-row input {
+        width: 100%;
+    }
+
+    .tree-control-row .control-btn {
+        flex: 1;
+        min-width: 100px;
+    }
+
+    .tree-toolbar {
+        justify-content: center;
+    }
+
+    .tree-hint {
+        text-align: center;
+    }
+
+    .tree-output {
+        font-size: 13px;
+    }
+
+}

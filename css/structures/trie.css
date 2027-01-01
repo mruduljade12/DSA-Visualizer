@@ -1,0 +1,552 @@
+/* =====================================
+   TRIE STATISTICS
+===================================== */
+
+.trie-statistics {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.trie-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+    padding: 15px 10px;
+
+    background-color: var(--card-color);
+
+    border: 1px solid var(--border-color);
+
+    border-radius: 12px;
+}
+
+.trie-stat span {
+    color: var(--secondary-text);
+    font-size: 12px;
+}
+
+.trie-stat strong {
+    color: var(--primary-color);
+    font-size: 22px;
+}
+
+/* =====================================
+   CHARACTER PROCESSING
+===================================== */
+
+.trie-word-panel {
+    background-color: var(--card-color);
+
+    border: 1px solid var(--border-color);
+
+    border-radius: 12px;
+
+    padding: 16px;
+}
+
+.trie-word-panel h4 {
+    margin-bottom: 15px;
+
+    color: var(--primary-color);
+
+    font-size: 14px;
+}
+
+.trie-characters {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-wrap: wrap;
+    gap: 8px;
+
+    min-height: 55px;
+}
+
+.trie-character {
+    width: 40px;
+    height: 45px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: var(--surface-color);
+
+    border: 2px solid var(--border-color);
+
+    border-radius: 8px;
+
+    color: var(--text-color);
+
+    font-size: 18px;
+    font-weight: 600;
+
+    transition: 0.25s;
+}
+
+.trie-character.processing {
+    background-color: #b45309;
+    border-color: #facc15;
+    color: white;
+
+    transform: translateY(-5px);
+}
+
+.trie-character.completed {
+    background-color: #047857;
+    border-color: #34d399;
+    color: white;
+}
+
+.trie-character.failed {
+    background-color: #dc2626;
+    border-color: #f87171;
+    color: white;
+}
+
+/* =====================================
+   SVG NODE DESIGN
+===================================== */
+
+.trie-node {
+    cursor: pointer;
+}
+
+.trie-node circle {
+    fill: #4f46e5;
+    stroke: #818cf8;
+    stroke-width: 2.5;
+
+    transition:
+        fill 0.25s,
+        stroke 0.25s;
+}
+
+.trie-node text {
+    fill: white;
+
+    font-size: 16px;
+    font-weight: 600;
+
+    font-family: "Segoe UI", sans-serif;
+
+    pointer-events: none;
+}
+
+.trie-node.root circle {
+    fill: #7c3aed;
+    stroke: #c4b5fd;
+}
+
+.trie-node.root text {
+    font-size: 11px;
+}
+
+.trie-node.end-word circle {
+    fill: #047857;
+    stroke: #34d399;
+    stroke-width: 3;
+}
+
+.trie-node.active circle {
+    fill: #b45309;
+    stroke: #facc15;
+    stroke-width: 4;
+}
+
+.trie-node.visited circle {
+    fill: #0e7490;
+    stroke: #22d3ee;
+}
+
+.trie-node.found circle {
+    fill: #047857;
+    stroke: #6ee7b7;
+    stroke-width: 5;
+}
+
+.trie-node.removing circle {
+    fill: #dc2626;
+    stroke: #f87171;
+    stroke-width: 4;
+}
+
+.trie-node:hover circle,
+.trie-node:focus-visible circle {
+    stroke: #facc15;
+    stroke-width: 4;
+}
+
+.trie-node:focus {
+    outline: none;
+}
+
+/* End of Word Indicator */
+
+.trie-node .trie-end-marker {
+    fill: #34d399;
+    stroke: var(--bg-color);
+    stroke-width: 2;
+}
+
+/* =====================================
+   CONNECTIONS
+===================================== */
+
+.trie-edge {
+    stroke: #64748b;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    fill: none;
+
+    transition: stroke 0.25s;
+}
+
+.trie-edge.active {
+    stroke: #f59e0b;
+    stroke-width: 4;
+}
+
+.trie-edge.visited {
+    stroke: #22d3ee;
+    stroke-width: 3;
+}
+
+.trie-edge.found {
+    stroke: #10b981;
+    stroke-width: 4;
+}
+
+.trie-edge.removing {
+    stroke: #ef4444;
+    stroke-width: 4;
+}
+
+.trie-edge.new-edge {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+
+    animation:
+        trieDrawEdge var(--animation-duration) ease forwards;
+}
+
+@keyframes trieDrawEdge {
+
+    to {
+        stroke-dashoffset: 0;
+    }
+
+}
+
+/* =====================================
+   NODE ANIMATIONS
+===================================== */
+
+.trie-node.new-node circle {
+    transform-box: fill-box;
+    transform-origin: center;
+
+    animation:
+        trieNodeAppear var(--animation-duration) ease;
+}
+
+@keyframes trieNodeAppear {
+
+    0% {
+        opacity: 0;
+        transform: scale(0);
+    }
+
+    70% {
+        transform: scale(1.2);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+}
+
+.trie-node.removing {
+    animation:
+        trieNodeRemove var(--animation-duration) ease forwards;
+}
+
+@keyframes trieNodeRemove {
+
+    from {
+        opacity: 1;
+    }
+
+    to {
+        opacity: 0;
+    }
+
+}
+
+/* =====================================
+   COLOR LEGEND
+===================================== */
+
+.trie-legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+
+    gap: 15px;
+
+    color: var(--secondary-text);
+
+    font-size: 12px;
+}
+
+.trie-legend div {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.trie-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+}
+
+.trie-root-color {
+    background-color: #7c3aed;
+}
+
+.trie-normal-color {
+    background-color: #6366f1;
+}
+
+.trie-end-color {
+    background-color: #10b981;
+}
+
+.trie-current-color {
+    background-color: #f59e0b;
+}
+
+.trie-visited-color {
+    background-color: #06b6d4;
+}
+
+/* =====================================
+   DICTIONARY
+===================================== */
+
+.trie-panel {
+    background-color: var(--card-color);
+
+    border: 1px solid var(--border-color);
+
+    border-radius: 12px;
+
+    padding: 16px;
+}
+
+.trie-panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 10px;
+
+    margin-bottom: 15px;
+}
+
+.trie-panel-header h4 {
+    color: var(--primary-color);
+    font-size: 14px;
+}
+
+.trie-panel-header span {
+    color: var(--secondary-text);
+    font-size: 12px;
+}
+
+.trie-dictionary {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.trie-word-chip {
+    padding: 9px 15px;
+
+    background-color: rgba(99, 102, 241, 0.12);
+
+    border: 1px solid rgba(99, 102, 241, 0.4);
+
+    border-radius: 8px;
+
+    color: var(--primary-color);
+
+    font-size: 13px;
+    font-weight: 600;
+
+    transition: 0.25s;
+}
+
+.trie-word-chip:hover {
+    background-color: #4f46e5;
+    color: white;
+}
+
+.trie-word-chip.match {
+    background-color: #047857;
+    border-color: #34d399;
+    color: white;
+}
+
+.trie-word-chip:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* =====================================
+   AUTOCOMPLETE
+===================================== */
+
+.trie-autocomplete {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.trie-autocomplete input {
+    width: 100%;
+
+    padding: 13px 15px;
+
+    color: var(--text-color);
+
+    background-color: var(--surface-color);
+
+    border: 1px solid var(--border-color);
+
+    border-radius: 8px;
+
+    font-size: 14px;
+}
+
+.trie-autocomplete input:focus {
+    border-color: var(--primary-color);
+}
+
+.trie-suggestions {
+    display: flex;
+    flex-direction: column;
+
+    gap: 6px;
+
+    max-height: 220px;
+    overflow-y: auto;
+}
+
+.trie-suggestion {
+    display: flex;
+    align-items: center;
+
+    padding: 12px;
+
+    background-color: var(--surface-color);
+
+    border: 1px solid var(--border-color);
+
+    border-radius: 8px;
+
+    color: var(--text-color);
+
+    font-size: 14px;
+
+    text-align: left;
+
+    transition: 0.2s;
+}
+
+.trie-suggestion:hover {
+    border-color: var(--primary-color);
+}
+
+.trie-suggestion strong {
+    color: var(--success-color);
+}
+
+.trie-empty-text {
+    color: var(--secondary-text);
+
+    font-size: 13px;
+
+    text-align: center;
+
+    padding: 12px;
+}
+
+/* =====================================
+   EXAMPLE BUTTONS
+===================================== */
+
+.trie-example-btn {
+    padding: 12px 15px;
+
+    background-color: rgba(99, 102, 241, 0.12);
+
+    border: 1px solid rgba(99, 102, 241, 0.45);
+
+    border-radius: 8px;
+
+    color: var(--primary-color);
+
+    font-size: 13px;
+
+    transition: 0.25s;
+}
+
+.trie-example-btn:hover:not(:disabled) {
+    background-color: #4f46e5;
+    color: white;
+}
+
+.trie-example-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media (max-width: 600px) {
+
+    .trie-statistics {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .trie-stat strong {
+        font-size: 19px;
+    }
+
+    .trie-character {
+        width: 32px;
+        height: 38px;
+        font-size: 15px;
+    }
+
+    .trie-example-btn {
+        flex: 1;
+        min-width: 110px;
+    }
+
+}

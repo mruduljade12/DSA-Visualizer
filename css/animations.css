@@ -1,0 +1,94 @@
+:root {
+    --animation-duration: 500ms;
+}
+
+/* Insertion */
+
+@keyframes insertElement {
+
+    from {
+        opacity: 0;
+        transform: translateY(-50px) scale(0.85);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+
+}
+
+/* Deletion */
+
+@keyframes deleteElement {
+
+    from {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    to {
+        opacity: 0;
+        transform: translateY(-60px);
+    }
+
+}
+
+/* Highlight */
+
+@keyframes highlightElement {
+
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.08);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+
+}
+
+/* Fade In */
+
+@keyframes fadeIn {
+
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+
+}
+
+/* Reusable Classes */
+
+.animate-insert {
+    background-color: #047857 !important;
+
+    animation:
+        insertElement var(--animation-duration) ease forwards;
+}
+
+.animate-delete {
+    background-color: #dc2626 !important;
+
+    animation:
+        deleteElement var(--animation-duration) ease forwards;
+}
+
+.animate-highlight {
+    background-color: #b45309 !important;
+
+    animation:
+        highlightElement var(--animation-duration) ease;
+}
+
+.fade-in {
+    animation: fadeIn 0.4s ease;
+}

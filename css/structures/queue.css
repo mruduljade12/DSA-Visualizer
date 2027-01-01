@@ -1,0 +1,435 @@
+/* ===================================
+   QUEUE WRAPPER
+=================================== */
+
+.queue-wrapper {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 35px;
+}
+
+/* Queue Information */
+
+.queue-information {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.queue-stat {
+    padding: 10px 15px;
+    background-color: var(--card-color);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    color: var(--secondary-text);
+    font-size: 13px;
+}
+
+.queue-stat strong {
+    margin-left: 6px;
+    color: var(--primary-color);
+}
+
+/* ===================================
+   LINEAR QUEUE
+=================================== */
+
+.queue-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    width: 100%;
+    gap: 12px;
+    padding: 20px 0;
+}
+
+.queue-cell {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    position: relative;
+}
+
+.queue-value {
+    width: 65px;
+    height: 65px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+
+    background-color: #4f46e5;
+    border: 2px solid #818cf8;
+    border-radius: 10px;
+
+    color: white;
+    font-size: 17px;
+    font-weight: 600;
+
+    transition:
+        background-color 0.25s,
+        border-color 0.25s;
+}
+
+.queue-value.empty {
+    background-color: var(--surface-color);
+    color: var(--secondary-text);
+    border: 2px dashed var(--border-color);
+}
+
+.queue-index {
+    color: var(--secondary-text);
+    font-size: 13px;
+    font-family: Consolas, monospace;
+}
+
+/* ===================================
+   FRONT AND REAR POINTERS
+=================================== */
+
+.queue-pointer {
+    height: 35px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    font-weight: 600;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.queue-pointer.front {
+    color: var(--success-color);
+}
+
+.queue-pointer.rear {
+    color: var(--primary-color);
+}
+
+.queue-pointer.both {
+    color: var(--warning-color);
+}
+
+.queue-pointer:not(:empty)::after {
+    content: "↓";
+    font-size: 19px;
+    line-height: 19px;
+}
+
+/* ===================================
+   ELEMENT STATES
+=================================== */
+
+.queue-value.queue-selected {
+    background-color: #b45309;
+    border-color: #facc15;
+    box-shadow: 0 0 15px rgba(245, 158, 11, 0.3);
+}
+
+.queue-value.queue-added {
+    background-color: #047857;
+    border-color: #34d399;
+}
+
+.queue-value.queue-removed {
+    background-color: #dc2626;
+    border-color: #f87171;
+}
+
+.queue-value.unavailable {
+    background-color: rgba(239, 68, 68, 0.09);
+    border-color: rgba(239, 68, 68, 0.45);
+}
+
+/* ===================================
+   QUEUE OUTPUT
+=================================== */
+
+.queue-output {
+    width: 100%;
+    padding: 16px;
+    text-align: center;
+
+    background-color: var(--card-color);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+
+    font-family: Consolas, monospace;
+    font-size: 14px;
+    color: var(--success-color);
+
+    overflow-wrap: anywhere;
+    line-height: 1.7;
+}
+
+/* ===================================
+   CIRCULAR QUEUE
+=================================== */
+
+.circular-queue {
+    position: relative;
+    width: min(100%, 420px);
+    aspect-ratio: 1;
+    margin: 15px auto;
+}
+
+.circular-queue::before {
+    content: "";
+    position: absolute;
+    inset: 12%;
+
+    border: 2px dashed var(--border-color);
+    border-radius: 50%;
+}
+
+.circular-queue .queue-cell {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    gap: 3px;
+}
+
+.circular-queue .queue-value {
+    width: clamp(36px, 12vw, 50px);
+    height: clamp(36px, 12vw, 50px);
+    border-radius: 50%;
+    font-size: 13px;
+}
+
+.circular-queue .queue-pointer {
+    height: 18px;
+    font-size: 10px;
+}
+
+.circular-queue .queue-pointer:not(:empty)::after {
+    content: "";
+}
+
+.circular-queue .queue-index {
+    font-size: 11px;
+}
+
+.circular-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+
+    color: var(--secondary-text);
+    font-size: 13px;
+    text-align: center;
+}
+
+.circular-center strong {
+    font-size: 32px;
+    color: var(--primary-color);
+}
+
+/* ===================================
+   PRIORITY QUEUE
+=================================== */
+
+.priority-badge {
+    display: block;
+    font-size: 11px;
+    margin-top: 4px;
+    background-color: rgba(0, 0, 0, 0.24);
+    padding: 3px 6px;
+    border-radius: 5px;
+}
+
+.queue-value.high-priority {
+    background-color: #047857;
+    border-color: #34d399;
+}
+
+/* ===================================
+   QUEUE CONTROLS
+=================================== */
+
+.queue-controls {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.queue-control-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.queue-control-group:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.queue-control-group h4 {
+    font-size: 14px;
+    color: var(--secondary-text);
+}
+
+.queue-control-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.queue-control-row input {
+    width: 135px;
+}
+
+.queue-control-row .control-btn {
+    font-size: 13px;
+    padding: 12px 15px;
+}
+
+/* ===================================
+   QUEUE ANIMATIONS
+=================================== */
+
+@keyframes queueEnter {
+
+    from {
+        opacity: 0;
+        transform: translateX(45px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+}
+
+@keyframes queueExit {
+
+    from {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+    to {
+        opacity: 0;
+        transform: translateX(-45px);
+    }
+
+}
+
+@keyframes queueEnterFront {
+
+    from {
+        opacity: 0;
+        transform: translateX(-45px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+}
+
+@keyframes queueExitRear {
+
+    from {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+    to {
+        opacity: 0;
+        transform: translateX(45px);
+    }
+
+}
+
+.queue-enter {
+    animation: queueEnter var(--animation-duration) ease;
+}
+
+.queue-exit {
+    animation: queueExit var(--animation-duration) ease forwards;
+}
+
+.queue-enter-front {
+    animation: queueEnterFront var(--animation-duration) ease;
+}
+
+.queue-exit-rear {
+    animation: queueExitRear var(--animation-duration) ease forwards;
+}
+
+/* ===================================
+   RESPONSIVE
+=================================== */
+
+@media (max-width: 600px) {
+
+    .queue-wrapper {
+        gap: 20px;
+    }
+
+    .queue-container {
+        gap: 8px;
+    }
+
+    .queue-value {
+        width: 52px;
+        height: 52px;
+        font-size: 14px;
+    }
+
+    .queue-stat {
+        font-size: 12px;
+        padding: 8px 12px;
+    }
+
+    .queue-pointer {
+        font-size: 10px;
+    }
+
+    .queue-control-row input {
+        flex: 1;
+        min-width: 110px;
+    }
+
+    .queue-control-row .control-btn {
+        flex: 1;
+        min-width: 95px;
+    }
+
+    .circular-queue .queue-value {
+        width: 34px;
+        height: 34px;
+        font-size: 11px;
+    }
+
+    .circular-queue .queue-index {
+        font-size: 10px;
+    }
+
+    .circular-center {
+        font-size: 11px;
+    }
+
+    .circular-center strong {
+        font-size: 24px;
+    }
+
+}

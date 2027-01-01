@@ -1,0 +1,130 @@
+/* Navbar */
+
+.navbar-left {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+#sidebarToggle {
+    background: transparent;
+    color: var(--text-color);
+    font-size: 24px;
+}
+
+.home-link {
+    display: flex;
+    align-items: center;
+    color: var(--secondary-text);
+    font-size: 15px;
+}
+
+.home-link:hover {
+    color: var(--primary-color);
+}
+
+/* Dashboard */
+
+.dashboard {
+    display: flex;
+    min-height: calc(100vh - 70px);
+}
+
+/* Sidebar */
+
+.sidebar {
+    width: 255px;
+    flex-shrink: 0;
+    background-color: var(--surface-color);
+    border-right: 1px solid var(--border-color);
+    padding: 25px 15px;
+
+    height: calc(100vh - 70px);
+    overflow-y: auto;
+
+    position: sticky;
+    top: 70px;
+}
+
+.sidebar.hidden {
+    display: none;
+}
+
+.sidebar h3 {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--secondary-text);
+    padding: 0 12px;
+    margin-bottom: 25px;
+}
+
+/* Categories */
+
+.sidebar-category {
+    margin-bottom: 25px;
+}
+
+.category-title {
+    color: var(--secondary-text);
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    padding-left: 12px;
+    text-transform: uppercase;
+}
+
+.sidebar-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    margin-bottom: 5px;
+
+    border-radius: 8px;
+    color: var(--secondary-text);
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.sidebar-item:hover {
+    background-color: var(--card-color);
+    color: var(--text-color);
+}
+
+.sidebar-item.active {
+    background-color: rgba(99, 102, 241, 0.18);
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+.sidebar-icon {
+    width: 22px;
+    text-align: center;
+    font-size: 18px;
+}
+
+/* Scrollbar */
+
+.sidebar::-webkit-scrollbar {
+    width: 5px;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+    background-color: var(--border-color);
+    border-radius: 10px;
+}
+
+/* Mobile Sidebar */
+
+@media (max-width: 900px) {
+
+    .sidebar {
+        position: fixed;
+        top: 70px;
+        left: 0;
+        z-index: 900;
+        box-shadow: 10px 0 30px rgba(0, 0, 0, 0.2);
+    }
+
+}

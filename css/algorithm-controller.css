@@ -1,0 +1,222 @@
+/* =====================================
+   ALGORITHM CONTROLLER
+===================================== */
+
+.algorithm-controller {
+    display: flex;
+    flex-direction: column;
+
+    gap: 18px;
+
+    width: 100%;
+
+    padding: 18px;
+
+    background-color: var(--card-color);
+
+    border: 1px solid var(--border-color);
+
+    border-radius: 12px;
+}
+
+/* =====================================
+   CONTROLLER HEADER
+===================================== */
+
+.algorithm-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: 12px;
+}
+
+.algorithm-header h3 {
+    color: var(--primary-color);
+    font-size: 17px;
+}
+
+.algorithm-status {
+    padding: 6px 12px;
+
+    border-radius: 20px;
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.algorithm-status.ready {
+    background-color: rgba(99, 102, 241, 0.15);
+    color: var(--primary-color);
+}
+
+.algorithm-status.running {
+    background-color: rgba(16, 185, 129, 0.15);
+    color: var(--success-color);
+}
+
+.algorithm-status.paused {
+    background-color: rgba(245, 158, 11, 0.15);
+    color: var(--warning-color);
+}
+
+.algorithm-status.completed {
+    background-color: rgba(16, 185, 129, 0.15);
+    color: var(--success-color);
+}
+
+.algorithm-status.stopped {
+    background-color: rgba(239, 68, 68, 0.15);
+    color: var(--danger-color);
+}
+
+/* =====================================
+   EXECUTION BUTTONS
+===================================== */
+
+.algorithm-buttons {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 10px;
+}
+
+.algorithm-btn {
+    padding: 11px 16px;
+
+    border-radius: 8px;
+
+    color: white;
+
+    font-size: 13px;
+    font-weight: 500;
+
+    transition: 0.2s;
+}
+
+.algorithm-btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    filter: brightness(1.12);
+}
+
+.algorithm-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.algorithm-play {
+    background-color: #047857;
+}
+
+.algorithm-pause {
+    background-color: #b45309;
+}
+
+.algorithm-next,
+.algorithm-previous {
+    background-color: #4f46e5;
+}
+
+.algorithm-restart {
+    background-color: #475569;
+}
+
+.algorithm-stop {
+    background-color: #dc2626;
+}
+
+/* =====================================
+   PROGRESS BAR
+===================================== */
+
+.algorithm-progress-section {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.algorithm-progress-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    color: var(--secondary-text);
+
+    font-size: 13px;
+}
+
+.algorithm-progress {
+    width: 100%;
+    height: 9px;
+
+    background-color: var(--border-color);
+
+    border-radius: 20px;
+
+    overflow: hidden;
+}
+
+.algorithm-progress-fill {
+    width: 0%;
+    height: 100%;
+
+    background: linear-gradient(90deg,
+            #6366f1,
+            #10b981);
+
+    border-radius: 20px;
+
+    transition: width 0.3s ease;
+}
+
+/* =====================================
+   STEP EXPLANATION
+===================================== */
+
+.algorithm-explanation {
+    padding: 15px;
+
+    background-color: var(--surface-color);
+
+    border-left: 4px solid var(--primary-color);
+
+    border-radius: 8px;
+
+    color: var(--secondary-text);
+
+    font-size: 14px;
+
+    line-height: 1.7;
+}
+
+.algorithm-explanation strong {
+    color: var(--primary-color);
+}
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media (max-width: 600px) {
+
+    .algorithm-controller {
+        padding: 13px;
+    }
+
+    .algorithm-btn {
+        flex: 1;
+        min-width: 90px;
+        padding: 11px 12px;
+    }
+
+    .algorithm-header h3 {
+        font-size: 15px;
+    }
+
+    .algorithm-explanation {
+        font-size: 13px;
+    }
+
+}

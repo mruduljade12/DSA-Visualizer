@@ -1,0 +1,368 @@
+/* =====================================
+   LINKED LIST WRAPPER
+===================================== */
+
+.ll-wrapper {
+    width: 100%;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+/* Information */
+
+.ll-information {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.ll-stat {
+    background-color: var(--card-color);
+    border: 1px solid var(--border-color);
+    padding: 10px 15px;
+    border-radius: 8px;
+    color: var(--secondary-text);
+    font-size: 13px;
+}
+
+.ll-stat strong {
+    color: var(--primary-color);
+    margin-left: 6px;
+    font-family: Consolas, monospace;
+}
+
+/* =====================================
+   VISUALIZATION CANVAS
+===================================== */
+
+.ll-scroll {
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-bottom: 15px;
+}
+
+.ll-canvas {
+    position: relative;
+    height: 300px;
+    min-width: 100%;
+    margin: auto;
+}
+
+.ll-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.ll-empty {
+    height: 300px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    color: var(--secondary-text);
+}
+
+.ll-empty strong {
+    font-size: 24px;
+    color: var(--primary-color);
+}
+
+/* =====================================
+   NODE DESIGN
+===================================== */
+
+.ll-node {
+    position: absolute;
+    top: 116px;
+    width: 150px;
+    height: 68px;
+    z-index: 2;
+}
+
+.ll-node-body {
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    align-items: stretch;
+
+    background-color: #4f46e5;
+    border: 2px solid #818cf8;
+    border-radius: 10px;
+
+    color: white;
+    overflow: hidden;
+
+    transition:
+        background-color 0.25s,
+        border-color 0.25s,
+        box-shadow 0.25s;
+}
+
+.ll-field {
+    flex: 1;
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    gap: 7px;
+    padding: 3px;
+}
+
+.ll-field+.ll-field {
+    border-left: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.ll-field-label {
+    font-size: 10px;
+    color: #e0e7ff;
+    font-weight: 500;
+}
+
+.ll-field-value {
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.ll-field-pointer {
+    font-size: 10px;
+    font-family: Consolas, monospace;
+}
+
+.ll-pointer-field {
+    background-color: rgba(0, 0, 0, 0.15);
+}
+
+/* Memory Address */
+
+.ll-address {
+    position: absolute;
+    top: 78px;
+    width: 100%;
+    text-align: center;
+    color: var(--secondary-text);
+    font-size: 12px;
+    font-family: Consolas, monospace;
+}
+
+/* Node Index */
+
+.ll-index {
+    position: absolute;
+    top: 98px;
+    width: 100%;
+    text-align: center;
+    font-size: 12px;
+    color: var(--secondary-text);
+}
+
+/* =====================================
+   HEAD AND TAIL POINTERS
+===================================== */
+
+.ll-label {
+    position: absolute;
+    bottom: 80px;
+    width: 100%;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.ll-label.head {
+    color: var(--success-color);
+}
+
+.ll-label.tail {
+    color: var(--primary-color);
+}
+
+.ll-label.both {
+    color: var(--warning-color);
+}
+
+.ll-label:not(:empty)::after {
+    content: "↓";
+    display: block;
+    font-size: 21px;
+    line-height: 22px;
+}
+
+/* =====================================
+   NODE STATES
+===================================== */
+
+.ll-node.active .ll-node-body {
+    background-color: #b45309;
+    border-color: #facc15;
+    box-shadow: 0 0 18px rgba(245, 158, 11, 0.4);
+}
+
+.ll-node.visited .ll-node-body {
+    background-color: #0e7490;
+    border-color: #22d3ee;
+}
+
+.ll-node.found .ll-node-body {
+    background-color: #047857;
+    border-color: #34d399;
+    box-shadow: 0 0 18px rgba(16, 185, 129, 0.35);
+}
+
+.ll-node.removing .ll-node-body {
+    background-color: #dc2626;
+    border-color: #f87171;
+}
+
+/* =====================================
+   SVG CONNECTIONS
+===================================== */
+
+.ll-link {
+    fill: none;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.ll-next-link {
+    stroke: #818cf8;
+}
+
+.ll-prev-link {
+    stroke: #14b8a6;
+}
+
+.ll-link-animate {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: drawConnection var(--animation-duration) ease forwards;
+}
+
+@keyframes drawConnection {
+
+    to {
+        stroke-dashoffset: 0;
+    }
+
+}
+
+/* =====================================
+   OUTPUT
+===================================== */
+
+.ll-output {
+    background-color: var(--card-color);
+    border: 1px solid var(--border-color);
+    padding: 16px;
+    border-radius: 10px;
+    text-align: center;
+    color: var(--success-color);
+    font-family: Consolas, monospace;
+    font-size: 14px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+/* =====================================
+   OPERATION CONTROLS
+===================================== */
+
+.ll-controls {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.ll-control-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.ll-control-group:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.ll-control-group h4 {
+    color: var(--secondary-text);
+    font-size: 14px;
+}
+
+.ll-control-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.ll-control-row input {
+    width: 135px;
+}
+
+.ll-control-row .control-btn {
+    padding: 11px 15px;
+    font-size: 13px;
+}
+
+.ll-input-help {
+    color: var(--secondary-text);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* =====================================
+   SCROLLBAR
+===================================== */
+
+.ll-scroll::-webkit-scrollbar {
+    height: 7px;
+}
+
+.ll-scroll::-webkit-scrollbar-thumb {
+    background-color: var(--border-color);
+    border-radius: 20px;
+}
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media (max-width: 600px) {
+
+    .ll-control-row input {
+        flex: 1;
+        min-width: 100px;
+    }
+
+    .ll-control-row .control-btn {
+        flex: 1;
+        min-width: 110px;
+    }
+
+    .ll-stat {
+        padding: 8px 12px;
+        font-size: 12px;
+    }
+
+    .ll-output {
+        font-size: 13px;
+    }
+
+}

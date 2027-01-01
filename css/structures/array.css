@@ -1,0 +1,248 @@
+/* Array Visualization */
+
+.array-wrapper {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 35px;
+    align-items: center;
+}
+
+/* Array Information */
+
+.array-information {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.array-stat {
+    padding: 10px 16px;
+    background-color: var(--card-color);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 14px;
+    color: var(--secondary-text);
+}
+
+.array-stat strong {
+    color: var(--primary-color);
+    margin-left: 5px;
+}
+
+/* Array Container */
+
+.array-container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 20px 5px;
+}
+
+/* Individual Array Cell */
+
+.array-cell {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    position: relative;
+}
+
+/* Array Pointer */
+
+.array-pointer {
+    height: 35px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    color: var(--success-color);
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.array-pointer.active::after {
+    content: "↓";
+    display: block;
+    font-size: 20px;
+    line-height: 20px;
+}
+
+/* Array Value */
+
+.array-value {
+    width: 65px;
+    height: 65px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: #4f46e5;
+    border: 2px solid #818cf8;
+    border-radius: 10px;
+
+    color: white;
+    font-weight: 600;
+    font-size: 18px;
+
+    transition:
+        background-color 0.25s,
+        border-color 0.25s;
+}
+
+/* Empty Memory Location */
+
+.array-value.empty {
+    background-color: var(--surface-color);
+    border: 2px dashed var(--border-color);
+    color: var(--secondary-text);
+}
+
+/* Array Index */
+
+.array-index {
+    color: var(--secondary-text);
+    font-family: Consolas, monospace;
+    font-size: 14px;
+}
+
+/* Highlighted Element */
+
+.array-value.comparing {
+    background-color: #b45309;
+    border-color: #facc15;
+    transform: scale(1.08);
+}
+
+/* Element Found */
+
+.array-value.found {
+    background-color: #047857;
+    border-color: #34d399;
+    box-shadow: 0 0 18px rgba(16, 185, 129, 0.35);
+}
+
+/* Element Being Deleted */
+
+.array-value.removing {
+    background-color: #dc2626;
+    border-color: #f87171;
+}
+
+/* Already Visited Element */
+
+.array-value.visited {
+    background-color: #0e7490;
+    border-color: #22d3ee;
+}
+
+/* Unselected Search Region */
+
+.array-value.inactive {
+    opacity: 0.3;
+}
+
+/* Array Output */
+
+.array-output {
+    width: 100%;
+    padding: 16px;
+
+    background-color: var(--card-color);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+
+    color: var(--success-color);
+    font-family: Consolas, monospace;
+    font-size: 15px;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+/* Array Operation Groups */
+
+.array-controls {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 20px;
+}
+
+.array-control-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.array-control-group:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.array-control-group h4 {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--secondary-text);
+}
+
+.array-control-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.array-control-row input {
+    width: 125px;
+}
+
+.array-control-row .control-btn {
+    padding: 11px 15px;
+    font-size: 13px;
+}
+
+/* Responsive Array */
+
+@media (max-width: 600px) {
+
+    .array-container {
+        gap: 8px;
+    }
+
+    .array-value {
+        width: 52px;
+        height: 52px;
+        font-size: 14px;
+    }
+
+    .array-pointer {
+        font-size: 10px;
+    }
+
+    .array-index {
+        font-size: 12px;
+    }
+
+    .array-stat {
+        padding: 8px 12px;
+        font-size: 12px;
+    }
+
+    .array-control-row input {
+        flex: 1;
+        min-width: 100px;
+    }
+
+    .array-control-row .control-btn {
+        min-width: 90px;
+    }
+
+}
